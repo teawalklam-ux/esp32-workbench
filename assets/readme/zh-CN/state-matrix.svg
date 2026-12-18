@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="392" viewBox="0 0 1200 392" role="img" aria-labelledby="title desc">
+  <title id="title">五级优先级灯效语义</title>
+  <desc id="desc">展示 IO14 16 颗 LED 灯环从高到低的五级状态灯效：P4 报错红双闪、P3 待授权旋转警示与白红点、P2 完成双闪切窗自动已读、P1 进行中彗星追逐与 P0 空闲变色呼吸。</desc>
+
+  <defs>
+    <radialGradient id="s0_g0"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g1"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g2"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g3"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g4"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g5"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g6"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g7"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g8"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g9"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g10"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g11"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g12"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g13"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g14"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s0_g15"><stop offset="0%" stop-color="#f43042" stop-opacity="0.82"/><stop offset="48%" stop-color="#f43042" stop-opacity="0.26"/><stop offset="100%" stop-color="#f43042" stop-opacity="0"/></radialGradient><radialGradient id="s1_g0"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.84"/><stop offset="48%" stop-color="#ffffff" stop-opacity="0.27"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g1"><stop offset="0%" stop-color="#ffc919" stop-opacity="0.84"/><stop offset="48%" stop-color="#ffc919" stop-opacity="0.27"/><stop offset="100%" stop-color="#ffc919" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g2"><stop offset="0%" stop-color="#ffc300" stop-opacity="0.52"/><stop offset="48%" stop-color="#ffc300" stop-opacity="0.17"/><stop offset="100%" stop-color="#ffc300" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g3"><stop offset="0%" stop-color="#ffc300" stop-opacity="0.40"/><stop offset="48%" stop-color="#ffc300" stop-opacity="0.13"/><stop offset="100%" stop-color="#ffc300" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g4"><stop offset="0%" stop-color="#ffc300" stop-opacity="0.38"/><stop offset="48%" stop-color="#ffc300" stop-opacity="0.12"/><stop offset="100%" stop-color="#ffc300" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g5"><stop offset="0%" stop-color="#ffc300" stop-opacity="0.40"/><stop offset="48%" stop-color="#ffc300" stop-opacity="0.13"/><stop offset="100%" stop-color="#ffc300" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g6"><stop offset="0%" stop-color="#ffc300" stop-opacity="0.52"/><stop offset="48%" stop-color="#ffc300" stop-opacity="0.17"/><stop offset="100%" stop-color="#ffc300" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g7"><stop offset="0%" stop-color="#feb406" stop-opacity="0.83"/><stop offset="48%" stop-color="#feb406" stop-opacity="0.26"/><stop offset="100%" stop-color="#feb406" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g8"><stop offset="0%" stop-color="#f42d3c" stop-opacity="0.83"/><stop offset="48%" stop-color="#f42d3c" stop-opacity="0.26"/><stop offset="100%" stop-color="#f42d3c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g9"><stop offset="0%" stop-color="#feb406" stop-opacity="0.83"/><stop offset="48%" stop-color="#feb406" stop-opacity="0.26"/><stop offset="100%" stop-color="#feb406" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g10"><stop offset="0%" stop-color="#ffc300" stop-opacity="0.52"/><stop offset="48%" stop-color="#ffc300" stop-opacity="0.17"/><stop offset="100%" stop-color="#ffc300" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g11"><stop offset="0%" stop-color="#ffc300" stop-opacity="0.40"/><stop offset="48%" stop-color="#ffc300" stop-opacity="0.13"/><stop offset="100%" stop-color="#ffc300" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g12"><stop offset="0%" stop-color="#ffc300" stop-opacity="0.38"/><stop offset="48%" stop-color="#ffc300" stop-opacity="0.12"/><stop offset="100%" stop-color="#ffc300" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g13"><stop offset="0%" stop-color="#ffc300" stop-opacity="0.40"/><stop offset="48%" stop-color="#ffc300" stop-opacity="0.13"/><stop offset="100%" stop-color="#ffc300" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g14"><stop offset="0%" stop-color="#ffc300" stop-opacity="0.52"/><stop offset="48%" stop-color="#ffc300" stop-opacity="0.17"/><stop offset="100%" stop-color="#ffc300" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s1_g15"><stop offset="0%" stop-color="#ffc919" stop-opacity="0.84"/><stop offset="48%" stop-color="#ffc919" stop-opacity="0.27"/><stop offset="100%" stop-color="#ffc919" stop-opacity="0"/></radialGradient><radialGradient id="s2_g0"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.74"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.24"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g1"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.63"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.20"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g2"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.74"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.24"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g3"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.63"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.20"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g4"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.74"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.24"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g5"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.63"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.20"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g6"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.74"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.24"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g7"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.63"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.20"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g8"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.74"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.24"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g9"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.63"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.20"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g10"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.74"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.24"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g11"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.63"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.20"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g12"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.74"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.24"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g13"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.63"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.20"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g14"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.74"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.24"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s2_g15"><stop offset="0%" stop-color="#a82aff" stop-opacity="0.63"/><stop offset="48%" stop-color="#a82aff" stop-opacity="0.20"/><stop offset="100%" stop-color="#a82aff" stop-opacity="0"/></radialGradient><radialGradient id="s3_g0"><stop offset="0%" stop-color="#147dff" stop-opacity="0.49"/><stop offset="48%" stop-color="#147dff" stop-opacity="0.16"/><stop offset="100%" stop-color="#147dff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s3_g1"><stop offset="0%" stop-color="#147dff" stop-opacity="0.59"/><stop offset="48%" stop-color="#147dff" stop-opacity="0.19"/><stop offset="100%" stop-color="#147dff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s3_g2"><stop offset="0%" stop-color="#147dff" stop-opacity="0.74"/><stop offset="48%" stop-color="#147dff" stop-opacity="0.24"/><stop offset="100%" stop-color="#147dff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s3_g3"><stop offset="0%" stop-color="#64a9ff" stop-opacity="0.85"/><stop offset="48%" stop-color="#64a9ff" stop-opacity="0.27"/><stop offset="100%" stop-color="#64a9ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s3_g14"><stop offset="0%" stop-color="#147dff" stop-opacity="0.37"/><stop offset="48%" stop-color="#147dff" stop-opacity="0.12"/><stop offset="100%" stop-color="#147dff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s3_g15"><stop offset="0%" stop-color="#147dff" stop-opacity="0.42"/><stop offset="48%" stop-color="#147dff" stop-opacity="0.13"/><stop offset="100%" stop-color="#147dff" stop-opacity="0"/></radialGradient><radialGradient id="s4_g0"><stop offset="0%" stop-color="#26ffff" stop-opacity="0.60"/><stop offset="48%" stop-color="#26ffff" stop-opacity="0.19"/><stop offset="100%" stop-color="#26ffff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g1"><stop offset="0%" stop-color="#26b3ff" stop-opacity="0.60"/><stop offset="48%" stop-color="#26b3ff" stop-opacity="0.19"/><stop offset="100%" stop-color="#26b3ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g2"><stop offset="0%" stop-color="#2671ff" stop-opacity="0.60"/><stop offset="48%" stop-color="#2671ff" stop-opacity="0.19"/><stop offset="100%" stop-color="#2671ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g3"><stop offset="0%" stop-color="#2643ff" stop-opacity="0.60"/><stop offset="48%" stop-color="#2643ff" stop-opacity="0.19"/><stop offset="100%" stop-color="#2643ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g4"><stop offset="0%" stop-color="#262fff" stop-opacity="0.60"/><stop offset="48%" stop-color="#262fff" stop-opacity="0.19"/><stop offset="100%" stop-color="#262fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g5"><stop offset="0%" stop-color="#2636ff" stop-opacity="0.60"/><stop offset="48%" stop-color="#2636ff" stop-opacity="0.19"/><stop offset="100%" stop-color="#2636ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g6"><stop offset="0%" stop-color="#2657ff" stop-opacity="0.60"/><stop offset="48%" stop-color="#2657ff" stop-opacity="0.19"/><stop offset="100%" stop-color="#2657ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g7"><stop offset="0%" stop-color="#268cff" stop-opacity="0.60"/><stop offset="48%" stop-color="#268cff" stop-opacity="0.19"/><stop offset="100%" stop-color="#268cff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g8"><stop offset="0%" stop-color="#26cbff" stop-opacity="0.60"/><stop offset="48%" stop-color="#26cbff" stop-opacity="0.19"/><stop offset="100%" stop-color="#26cbff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g9"><stop offset="0%" stop-color="#26fff4" stop-opacity="0.60"/><stop offset="48%" stop-color="#26fff4" stop-opacity="0.19"/><stop offset="100%" stop-color="#26fff4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g10"><stop offset="0%" stop-color="#26ffbf" stop-opacity="0.60"/><stop offset="48%" stop-color="#26ffbf" stop-opacity="0.19"/><stop offset="100%" stop-color="#26ffbf" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g11"><stop offset="0%" stop-color="#26ff9e" stop-opacity="0.60"/><stop offset="48%" stop-color="#26ff9e" stop-opacity="0.19"/><stop offset="100%" stop-color="#26ff9e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g12"><stop offset="0%" stop-color="#26ff97" stop-opacity="0.60"/><stop offset="48%" stop-color="#26ff97" stop-opacity="0.19"/><stop offset="100%" stop-color="#26ff97" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g13"><stop offset="0%" stop-color="#26ffab" stop-opacity="0.60"/><stop offset="48%" stop-color="#26ffab" stop-opacity="0.19"/><stop offset="100%" stop-color="#26ffab" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g14"><stop offset="0%" stop-color="#26ffd9" stop-opacity="0.60"/><stop offset="48%" stop-color="#26ffd9" stop-opacity="0.19"/><stop offset="100%" stop-color="#26ffd9" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s4_g15"><stop offset="0%" stop-color="#26e3ff" stop-opacity="0.60"/><stop offset="48%" stop-color="#26e3ff" stop-opacity="0.19"/><stop offset="100%" stop-color="#26e3ff" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="390" rx="22" fill="#0b0e13" stroke="#253042" stroke-width="1.5"/>
+
+  <text x="48" y="54" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700">五级优先级灯效语义 · 16 LED 环实时映射</text>
+  <text x="1152" y="52" text-anchor="end" fill="#8b9bb4" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">HIGHEST PRIORITY WINS  ·  3.5s ROTATION</text>
+
+  <g id="card-p4">
+    <rect x="48" y="84" width="208" height="276" rx="14" fill="#121720" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="1.3"/>
+    <rect x="66" y="100" width="172" height="30" rx="8" fill="#f43f5e" fill-opacity="0.14" stroke="#f43f5e" stroke-opacity="0.38" stroke-width="1"/>
+    <text x="152.0" y="121" text-anchor="middle" fill="#fda4af" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">P4 · ERROR</text>
+    <circle cx="152.0" cy="196.0" r="45.0" fill="none" stroke="#161d29" stroke-width="14.0"/>
+    <circle cx="152.0" cy="196.0" r="52.0" fill="none" stroke="#283548" stroke-width="1.2"/>
+    <circle cx="152.0" cy="196.0" r="38.0" fill="none" stroke="#283548" stroke-width="1.2"/>
+    <circle cx="152.0" cy="151.0" r="14.4" fill="url(#s0_g0)"/>
+    <circle cx="152.0" cy="151.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="152.0" cy="151.0" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="152.0" cy="151.0" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="169.2" cy="154.4" r="14.4" fill="url(#s0_g1)"/>
+    <circle cx="169.2" cy="154.4" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="169.2" cy="154.4" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="169.2" cy="154.4" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="183.8" cy="164.2" r="14.4" fill="url(#s0_g2)"/>
+    <circle cx="183.8" cy="164.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="183.8" cy="164.2" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="183.8" cy="164.2" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="193.6" cy="178.8" r="14.4" fill="url(#s0_g3)"/>
+    <circle cx="193.6" cy="178.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="193.6" cy="178.8" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="193.6" cy="178.8" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="197.0" cy="196.0" r="14.4" fill="url(#s0_g4)"/>
+    <circle cx="197.0" cy="196.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="197.0" cy="196.0" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="197.0" cy="196.0" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="193.6" cy="213.2" r="14.4" fill="url(#s0_g5)"/>
+    <circle cx="193.6" cy="213.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="193.6" cy="213.2" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="193.6" cy="213.2" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="183.8" cy="227.8" r="14.4" fill="url(#s0_g6)"/>
+    <circle cx="183.8" cy="227.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="183.8" cy="227.8" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="183.8" cy="227.8" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="169.2" cy="237.6" r="14.4" fill="url(#s0_g7)"/>
+    <circle cx="169.2" cy="237.6" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="169.2" cy="237.6" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="169.2" cy="237.6" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="152.0" cy="241.0" r="14.4" fill="url(#s0_g8)"/>
+    <circle cx="152.0" cy="241.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="152.0" cy="241.0" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="152.0" cy="241.0" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="134.8" cy="237.6" r="14.4" fill="url(#s0_g9)"/>
+    <circle cx="134.8" cy="237.6" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="134.8" cy="237.6" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="134.8" cy="237.6" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="120.2" cy="227.8" r="14.4" fill="url(#s0_g10)"/>
+    <circle cx="120.2" cy="227.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="120.2" cy="227.8" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="120.2" cy="227.8" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="110.4" cy="213.2" r="14.4" fill="url(#s0_g11)"/>
+    <circle cx="110.4" cy="213.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="110.4" cy="213.2" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="110.4" cy="213.2" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="107.0" cy="196.0" r="14.4" fill="url(#s0_g12)"/>
+    <circle cx="107.0" cy="196.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="107.0" cy="196.0" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="107.0" cy="196.0" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="110.4" cy="178.8" r="14.4" fill="url(#s0_g13)"/>
+    <circle cx="110.4" cy="178.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="110.4" cy="178.8" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="110.4" cy="178.8" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="120.2" cy="164.2" r="14.4" fill="url(#s0_g14)"/>
+    <circle cx="120.2" cy="164.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="120.2" cy="164.2" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="120.2" cy="164.2" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <circle cx="134.8" cy="154.4" r="14.4" fill="url(#s0_g15)"/>
+    <circle cx="134.8" cy="154.4" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="134.8" cy="154.4" r="4.2" fill="#f43042" fill-opacity="0.96"/>
+    <circle cx="134.8" cy="154.4" r="1.8" fill="#ffffff" fill-opacity="0.56"/>
+    <text x="152.0" y="286" text-anchor="middle" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">报错中断</text>
+    <text x="152.0" y="315" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18">鲜红双闪</text>
+    <text x="152.0" y="341" text-anchor="middle" fill="#8b9bb4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17.5">回应后解除</text>
+  </g>
+  <g id="card-p3">
+    <rect x="272" y="84" width="208" height="276" rx="14" fill="#121720" stroke="#253042" stroke-opacity="1" stroke-width="1.3"/>
+    <rect x="290" y="100" width="172" height="30" rx="8" fill="#ffc300" fill-opacity="0.14" stroke="#ffc300" stroke-opacity="0.38" stroke-width="1"/>
+    <text x="376.0" y="121" text-anchor="middle" fill="#fde68a" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">P3 · ACTION</text>
+    <circle cx="376.0" cy="196.0" r="45.0" fill="none" stroke="#161d29" stroke-width="14.0"/>
+    <circle cx="376.0" cy="196.0" r="52.0" fill="none" stroke="#283548" stroke-width="1.2"/>
+    <circle cx="376.0" cy="196.0" r="38.0" fill="none" stroke="#283548" stroke-width="1.2"/>
+    <circle cx="376.0" cy="151.0" r="14.6" fill="url(#s1_g0)"/>
+    <circle cx="376.0" cy="151.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="376.0" cy="151.0" r="4.2" fill="#ffffff" fill-opacity="0.98"/>
+    <circle cx="376.0" cy="151.0" r="1.8" fill="#ffffff" fill-opacity="0.60"/>
+    <circle cx="393.2" cy="154.4" r="14.6" fill="url(#s1_g1)"/>
+    <circle cx="393.2" cy="154.4" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="393.2" cy="154.4" r="4.2" fill="#ffc919" fill-opacity="0.98"/>
+    <circle cx="393.2" cy="154.4" r="1.8" fill="#ffffff" fill-opacity="0.60"/>
+    <circle cx="407.8" cy="164.2" r="11.3" fill="url(#s1_g2)"/>
+    <circle cx="407.8" cy="164.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="407.8" cy="164.2" r="4.2" fill="#ffc300" fill-opacity="0.57"/>
+    <circle cx="417.6" cy="178.8" r="10.0" fill="url(#s1_g3)"/>
+    <circle cx="417.6" cy="178.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="417.6" cy="178.8" r="4.2" fill="#ffc300" fill-opacity="0.42"/>
+    <circle cx="421.0" cy="196.0" r="9.7" fill="url(#s1_g4)"/>
+    <circle cx="421.0" cy="196.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="421.0" cy="196.0" r="4.2" fill="#ffc300" fill-opacity="0.39"/>
+    <circle cx="417.6" cy="213.2" r="10.0" fill="url(#s1_g5)"/>
+    <circle cx="417.6" cy="213.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="417.6" cy="213.2" r="4.2" fill="#ffc300" fill-opacity="0.42"/>
+    <circle cx="407.8" cy="227.8" r="11.3" fill="url(#s1_g6)"/>
+    <circle cx="407.8" cy="227.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="407.8" cy="227.8" r="4.2" fill="#ffc300" fill-opacity="0.57"/>
+    <circle cx="393.2" cy="237.6" r="14.4" fill="url(#s1_g7)"/>
+    <circle cx="393.2" cy="237.6" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="393.2" cy="237.6" r="4.2" fill="#feb406" fill-opacity="0.97"/>
+    <circle cx="393.2" cy="237.6" r="1.8" fill="#ffffff" fill-opacity="0.57"/>
+    <circle cx="376.0" cy="241.0" r="14.4" fill="url(#s1_g8)"/>
+    <circle cx="376.0" cy="241.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="376.0" cy="241.0" r="4.2" fill="#f42d3c" fill-opacity="0.97"/>
+    <circle cx="376.0" cy="241.0" r="1.8" fill="#ffffff" fill-opacity="0.57"/>
+    <circle cx="358.8" cy="237.6" r="14.4" fill="url(#s1_g9)"/>
+    <circle cx="358.8" cy="237.6" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="358.8" cy="237.6" r="4.2" fill="#feb406" fill-opacity="0.97"/>
+    <circle cx="358.8" cy="237.6" r="1.8" fill="#ffffff" fill-opacity="0.57"/>
+    <circle cx="344.2" cy="227.8" r="11.3" fill="url(#s1_g10)"/>
+    <circle cx="344.2" cy="227.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="344.2" cy="227.8" r="4.2" fill="#ffc300" fill-opacity="0.57"/>
+    <circle cx="334.4" cy="213.2" r="10.0" fill="url(#s1_g11)"/>
+    <circle cx="334.4" cy="213.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="334.4" cy="213.2" r="4.2" fill="#ffc300" fill-opacity="0.42"/>
+    <circle cx="331.0" cy="196.0" r="9.7" fill="url(#s1_g12)"/>
+    <circle cx="331.0" cy="196.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="331.0" cy="196.0" r="4.2" fill="#ffc300" fill-opacity="0.39"/>
+    <circle cx="334.4" cy="178.8" r="10.0" fill="url(#s1_g13)"/>
+    <circle cx="334.4" cy="178.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="334.4" cy="178.8" r="4.2" fill="#ffc300" fill-opacity="0.42"/>
+    <circle cx="344.2" cy="164.2" r="11.3" fill="url(#s1_g14)"/>
+    <circle cx="344.2" cy="164.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="344.2" cy="164.2" r="4.2" fill="#ffc300" fill-opacity="0.57"/>
+    <circle cx="358.8" cy="154.4" r="14.6" fill="url(#s1_g15)"/>
+    <circle cx="358.8" cy="154.4" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="358.8" cy="154.4" r="4.2" fill="#ffc919" fill-opacity="0.98"/>
+    <circle cx="358.8" cy="154.4" r="1.8" fill="#ffffff" fill-opacity="0.60"/>
+    <text x="376.0" y="286" text-anchor="middle" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">待授权 / 提问</text>
+    <text x="376.0" y="315" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18">旋转 + 白红点</text>
+    <text x="376.0" y="341" text-anchor="middle" fill="#8b9bb4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17.5">切窗不误消</text>
+  </g>
+  <g id="card-p2">
+    <rect x="496" y="84" width="208" height="276" rx="14" fill="#121720" stroke="#253042" stroke-opacity="1" stroke-width="1.3"/>
+    <rect x="514" y="100" width="172" height="30" rx="8" fill="#a82aff" fill-opacity="0.14" stroke="#a82aff" stroke-opacity="0.38" stroke-width="1"/>
+    <text x="600.0" y="121" text-anchor="middle" fill="#d8b4fe" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">P2 · DONE</text>
+    <circle cx="600.0" cy="196.0" r="45.0" fill="none" stroke="#161d29" stroke-width="14.0"/>
+    <circle cx="600.0" cy="196.0" r="52.0" fill="none" stroke="#283548" stroke-width="1.2"/>
+    <circle cx="600.0" cy="196.0" r="38.0" fill="none" stroke="#283548" stroke-width="1.2"/>
+    <circle cx="600.0" cy="151.0" r="13.6" fill="url(#s2_g0)"/>
+    <circle cx="600.0" cy="151.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="600.0" cy="151.0" r="4.2" fill="#a82aff" fill-opacity="0.86"/>
+    <circle cx="600.0" cy="151.0" r="1.8" fill="#ffffff" fill-opacity="0.38"/>
+    <circle cx="617.2" cy="154.4" r="12.4" fill="url(#s2_g1)"/>
+    <circle cx="617.2" cy="154.4" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="617.2" cy="154.4" r="4.2" fill="#a82aff" fill-opacity="0.72"/>
+    <circle cx="631.8" cy="164.2" r="13.6" fill="url(#s2_g2)"/>
+    <circle cx="631.8" cy="164.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="631.8" cy="164.2" r="4.2" fill="#a82aff" fill-opacity="0.86"/>
+    <circle cx="631.8" cy="164.2" r="1.8" fill="#ffffff" fill-opacity="0.38"/>
+    <circle cx="641.6" cy="178.8" r="12.4" fill="url(#s2_g3)"/>
+    <circle cx="641.6" cy="178.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="641.6" cy="178.8" r="4.2" fill="#a82aff" fill-opacity="0.72"/>
+    <circle cx="645.0" cy="196.0" r="13.6" fill="url(#s2_g4)"/>
+    <circle cx="645.0" cy="196.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="645.0" cy="196.0" r="4.2" fill="#a82aff" fill-opacity="0.86"/>
+    <circle cx="645.0" cy="196.0" r="1.8" fill="#ffffff" fill-opacity="0.38"/>
+    <circle cx="641.6" cy="213.2" r="12.4" fill="url(#s2_g5)"/>
+    <circle cx="641.6" cy="213.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="641.6" cy="213.2" r="4.2" fill="#a82aff" fill-opacity="0.72"/>
+    <circle cx="631.8" cy="227.8" r="13.6" fill="url(#s2_g6)"/>
+    <circle cx="631.8" cy="227.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="631.8" cy="227.8" r="4.2" fill="#a82aff" fill-opacity="0.86"/>
+    <circle cx="631.8" cy="227.8" r="1.8" fill="#ffffff" fill-opacity="0.38"/>
+    <circle cx="617.2" cy="237.6" r="12.4" fill="url(#s2_g7)"/>
+    <circle cx="617.2" cy="237.6" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="617.2" cy="237.6" r="4.2" fill="#a82aff" fill-opacity="0.72"/>
+    <circle cx="600.0" cy="241.0" r="13.6" fill="url(#s2_g8)"/>
+    <circle cx="600.0" cy="241.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="600.0" cy="241.0" r="4.2" fill="#a82aff" fill-opacity="0.86"/>
+    <circle cx="600.0" cy="241.0" r="1.8" fill="#ffffff" fill-opacity="0.38"/>
+    <circle cx="582.8" cy="237.6" r="12.4" fill="url(#s2_g9)"/>
+    <circle cx="582.8" cy="237.6" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="582.8" cy="237.6" r="4.2" fill="#a82aff" fill-opacity="0.72"/>
+    <circle cx="568.2" cy="227.8" r="13.6" fill="url(#s2_g10)"/>
+    <circle cx="568.2" cy="227.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="568.2" cy="227.8" r="4.2" fill="#a82aff" fill-opacity="0.86"/>
+    <circle cx="568.2" cy="227.8" r="1.8" fill="#ffffff" fill-opacity="0.38"/>
+    <circle cx="558.4" cy="213.2" r="12.4" fill="url(#s2_g11)"/>
+    <circle cx="558.4" cy="213.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="558.4" cy="213.2" r="4.2" fill="#a82aff" fill-opacity="0.72"/>
+    <circle cx="555.0" cy="196.0" r="13.6" fill="url(#s2_g12)"/>
+    <circle cx="555.0" cy="196.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="555.0" cy="196.0" r="4.2" fill="#a82aff" fill-opacity="0.86"/>
+    <circle cx="555.0" cy="196.0" r="1.8" fill="#ffffff" fill-opacity="0.38"/>
+    <circle cx="558.4" cy="178.8" r="12.4" fill="url(#s2_g13)"/>
+    <circle cx="558.4" cy="178.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="558.4" cy="178.8" r="4.2" fill="#a82aff" fill-opacity="0.72"/>
+    <circle cx="568.2" cy="164.2" r="13.6" fill="url(#s2_g14)"/>
+    <circle cx="568.2" cy="164.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="568.2" cy="164.2" r="4.2" fill="#a82aff" fill-opacity="0.86"/>
+    <circle cx="568.2" cy="164.2" r="1.8" fill="#ffffff" fill-opacity="0.38"/>
+    <circle cx="582.8" cy="154.4" r="12.4" fill="url(#s2_g15)"/>
+    <circle cx="582.8" cy="154.4" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="582.8" cy="154.4" r="4.2" fill="#a82aff" fill-opacity="0.72"/>
+    <text x="600.0" y="286" text-anchor="middle" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">完成待查看</text>
+    <text x="600.0" y="315" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18">3.6s 柔和双闪</text>
+    <text x="600.0" y="341" text-anchor="middle" fill="#8b9bb4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17.5">切窗自动已读</text>
+  </g>
+  <g id="card-p1">
+    <rect x="720" y="84" width="208" height="276" rx="14" fill="#121720" stroke="#253042" stroke-opacity="1" stroke-width="1.3"/>
+    <rect x="738" y="100" width="172" height="30" rx="8" fill="#147dff" fill-opacity="0.14" stroke="#147dff" stroke-opacity="0.38" stroke-width="1"/>
+    <text x="824.0" y="121" text-anchor="middle" fill="#93c5fd" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">P1 · RUN</text>
+    <circle cx="824.0" cy="196.0" r="45.0" fill="none" stroke="#161d29" stroke-width="14.0"/>
+    <circle cx="824.0" cy="196.0" r="52.0" fill="none" stroke="#283548" stroke-width="1.2"/>
+    <circle cx="824.0" cy="196.0" r="38.0" fill="none" stroke="#283548" stroke-width="1.2"/>
+    <circle cx="824.0" cy="151.0" r="10.9" fill="url(#s3_g0)"/>
+    <circle cx="824.0" cy="151.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="824.0" cy="151.0" r="4.2" fill="#147dff" fill-opacity="0.53"/>
+    <circle cx="841.2" cy="154.4" r="12.0" fill="url(#s3_g1)"/>
+    <circle cx="841.2" cy="154.4" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="841.2" cy="154.4" r="4.2" fill="#147dff" fill-opacity="0.67"/>
+    <circle cx="855.8" cy="164.2" r="13.6" fill="url(#s3_g2)"/>
+    <circle cx="855.8" cy="164.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="855.8" cy="164.2" r="4.2" fill="#147dff" fill-opacity="0.86"/>
+    <circle cx="855.8" cy="164.2" r="1.8" fill="#ffffff" fill-opacity="0.38"/>
+    <circle cx="865.6" cy="178.8" r="14.7" fill="url(#s3_g3)"/>
+    <circle cx="865.6" cy="178.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="865.6" cy="178.8" r="4.2" fill="#64a9ff" fill-opacity="1.00"/>
+    <circle cx="865.6" cy="178.8" r="1.8" fill="#ffffff" fill-opacity="0.63"/>
+    <circle cx="869.0" cy="196.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="869.0" cy="196.0" r="4.2" fill="#147dff" fill-opacity="0.31"/>
+    <circle cx="865.6" cy="213.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="865.6" cy="213.2" r="4.2" fill="#147dff" fill-opacity="0.31"/>
+    <circle cx="855.8" cy="227.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="855.8" cy="227.8" r="4.2" fill="#147dff" fill-opacity="0.31"/>
+    <circle cx="841.2" cy="237.6" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="841.2" cy="237.6" r="4.2" fill="#147dff" fill-opacity="0.31"/>
+    <circle cx="824.0" cy="241.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="824.0" cy="241.0" r="4.2" fill="#147dff" fill-opacity="0.31"/>
+    <circle cx="806.8" cy="237.6" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="806.8" cy="237.6" r="4.2" fill="#147dff" fill-opacity="0.31"/>
+    <circle cx="792.2" cy="227.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="792.2" cy="227.8" r="4.2" fill="#147dff" fill-opacity="0.31"/>
+    <circle cx="782.4" cy="213.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="782.4" cy="213.2" r="4.2" fill="#147dff" fill-opacity="0.31"/>
+    <circle cx="779.0" cy="196.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="779.0" cy="196.0" r="4.2" fill="#147dff" fill-opacity="0.33"/>
+    <circle cx="782.4" cy="178.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="782.4" cy="178.8" r="4.2" fill="#147dff" fill-opacity="0.33"/>
+    <circle cx="792.2" cy="164.2" r="9.6" fill="url(#s3_g14)"/>
+    <circle cx="792.2" cy="164.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="792.2" cy="164.2" r="4.2" fill="#147dff" fill-opacity="0.37"/>
+    <circle cx="806.8" cy="154.4" r="10.2" fill="url(#s3_g15)"/>
+    <circle cx="806.8" cy="154.4" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="806.8" cy="154.4" r="4.2" fill="#147dff" fill-opacity="0.44"/>
+    <text x="824.0" y="286" text-anchor="middle" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">任务进行中</text>
+    <text x="824.0" y="315" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18">主色彗星追逐</text>
+    <text x="824.0" y="341" text-anchor="middle" fill="#8b9bb4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17.5">超时自动归位</text>
+  </g>
+  <g id="card-p0">
+    <rect x="944" y="84" width="208" height="276" rx="14" fill="#121720" stroke="#253042" stroke-opacity="1" stroke-width="1.3"/>
+    <rect x="962" y="100" width="172" height="30" rx="8" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.38" stroke-width="1"/>
+    <text x="1048.0" y="121" text-anchor="middle" fill="#6ee7b7" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">P0 · IDLE</text>
+    <circle cx="1048.0" cy="196.0" r="45.0" fill="none" stroke="#161d29" stroke-width="14.0"/>
+    <circle cx="1048.0" cy="196.0" r="52.0" fill="none" stroke="#283548" stroke-width="1.2"/>
+    <circle cx="1048.0" cy="196.0" r="38.0" fill="none" stroke="#283548" stroke-width="1.2"/>
+    <circle cx="1048.0" cy="151.0" r="12.1" fill="url(#s4_g0)"/>
+    <circle cx="1048.0" cy="151.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1048.0" cy="151.0" r="4.2" fill="#26ffff" fill-opacity="0.67"/>
+    <circle cx="1065.2" cy="154.4" r="12.1" fill="url(#s4_g1)"/>
+    <circle cx="1065.2" cy="154.4" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1065.2" cy="154.4" r="4.2" fill="#26b3ff" fill-opacity="0.67"/>
+    <circle cx="1079.8" cy="164.2" r="12.1" fill="url(#s4_g2)"/>
+    <circle cx="1079.8" cy="164.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1079.8" cy="164.2" r="4.2" fill="#2671ff" fill-opacity="0.67"/>
+    <circle cx="1089.6" cy="178.8" r="12.1" fill="url(#s4_g3)"/>
+    <circle cx="1089.6" cy="178.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1089.6" cy="178.8" r="4.2" fill="#2643ff" fill-opacity="0.67"/>
+    <circle cx="1093.0" cy="196.0" r="12.1" fill="url(#s4_g4)"/>
+    <circle cx="1093.0" cy="196.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1093.0" cy="196.0" r="4.2" fill="#262fff" fill-opacity="0.67"/>
+    <circle cx="1089.6" cy="213.2" r="12.1" fill="url(#s4_g5)"/>
+    <circle cx="1089.6" cy="213.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1089.6" cy="213.2" r="4.2" fill="#2636ff" fill-opacity="0.67"/>
+    <circle cx="1079.8" cy="227.8" r="12.1" fill="url(#s4_g6)"/>
+    <circle cx="1079.8" cy="227.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1079.8" cy="227.8" r="4.2" fill="#2657ff" fill-opacity="0.67"/>
+    <circle cx="1065.2" cy="237.6" r="12.1" fill="url(#s4_g7)"/>
+    <circle cx="1065.2" cy="237.6" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1065.2" cy="237.6" r="4.2" fill="#268cff" fill-opacity="0.67"/>
+    <circle cx="1048.0" cy="241.0" r="12.1" fill="url(#s4_g8)"/>
+    <circle cx="1048.0" cy="241.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1048.0" cy="241.0" r="4.2" fill="#26cbff" fill-opacity="0.67"/>
+    <circle cx="1030.8" cy="237.6" r="12.1" fill="url(#s4_g9)"/>
+    <circle cx="1030.8" cy="237.6" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1030.8" cy="237.6" r="4.2" fill="#26fff4" fill-opacity="0.67"/>
+    <circle cx="1016.2" cy="227.8" r="12.1" fill="url(#s4_g10)"/>
+    <circle cx="1016.2" cy="227.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1016.2" cy="227.8" r="4.2" fill="#26ffbf" fill-opacity="0.67"/>
+    <circle cx="1006.4" cy="213.2" r="12.1" fill="url(#s4_g11)"/>
+    <circle cx="1006.4" cy="213.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1006.4" cy="213.2" r="4.2" fill="#26ff9e" fill-opacity="0.67"/>
+    <circle cx="1003.0" cy="196.0" r="12.1" fill="url(#s4_g12)"/>
+    <circle cx="1003.0" cy="196.0" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1003.0" cy="196.0" r="4.2" fill="#26ff97" fill-opacity="0.67"/>
+    <circle cx="1006.4" cy="178.8" r="12.1" fill="url(#s4_g13)"/>
+    <circle cx="1006.4" cy="178.8" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1006.4" cy="178.8" r="4.2" fill="#26ffab" fill-opacity="0.67"/>
+    <circle cx="1016.2" cy="164.2" r="12.1" fill="url(#s4_g14)"/>
+    <circle cx="1016.2" cy="164.2" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1016.2" cy="164.2" r="4.2" fill="#26ffd9" fill-opacity="0.67"/>
+    <circle cx="1030.8" cy="154.4" r="12.1" fill="url(#s4_g15)"/>
+    <circle cx="1030.8" cy="154.4" r="5.0" fill="#0c1017" stroke="#2b384d" stroke-width="1"/>
+    <circle cx="1030.8" cy="154.4" r="4.2" fill="#26e3ff" fill-opacity="0.67"/>
+    <text x="1048.0" y="286" text-anchor="middle" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">空闲 / 离线</text>
+    <text x="1048.0" y="315" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18">相近色渐变呼吸</text>
+    <text x="1048.0" y="341" text-anchor="middle" fill="#8b9bb4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17.5">12s 心跳兜底</text>
+  </g>
+</svg>

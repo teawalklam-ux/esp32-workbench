@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP32 Visual Workbench — AI Agent 呼吸指示灯</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Instrument Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+            <path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ESP32 Workbench</h1>
+          <div class="brand-sub">AI Agent 桌面指示灯 · MicroPython &amp; C++ 统一工作台</div>
+        </div>
+      </div>
+
+      <div class="conn-controls">
+        <button id="btnScanPorts" class="btn btn-secondary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span>扫描串口</span>
+        </button>
+
+        <div class="select-wrap">
+          <label for="portSelect" class="sr-only">串口设备</label>
+          <select id="portSelect" aria-label="串口设备">
+            <option value="">自动检测 / 点击扫描</option>
+          </select>
+        </div>
+
+        <div class="select-wrap">
+          <label for="modeSelect" class="sr-only">连接协议模式</label>
+          <select id="modeSelect" aria-label="连接协议模式">
+            <option value="auto">自动识别 (MPy / C++)</option>
+            <option value="espwb">ESPWB 统一协议</option>
+            <option value="mpy_repl">MicroPython 原生 REPL</option>
+            <option value="raw">纯串口终端 (任意 C++)</option>
+          </select>
+        </div>
+
+        <div class="select-wrap baud-wrap">
+          <label for="baudSelect" class="sr-only">波特率</label>
+          <select id="baudSelect" aria-label="波特率">
+            <option value="115200" selected>115200</option>
+            <option value="460800">460800</option>
+            <option value="9600">9600</option>
+          </select>
+        </div>
+
+        <button id="btnConnect" class="btn btn-primary" type="button">连接开发板</button>
+        <button id="btnDisconnect" class="btn btn-danger hidden" type="button" title="断开串口并暂停自动回连，方便烧录固件">释放串口</button>
+        <button id="btnResumeAuto" class="btn btn-secondary hidden" type="button" title="恢复插电即用自动回连">恢复自动回连</button>
+      </div>
+
+      <div class="status-cluster">
+        <div id="connPill" class="status-pill is-offline">
+          <span class="dot"></span>
+          <span id="connPillText">未连接</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabbar" role="tablist" aria-label="工作台模块">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="ai">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+        </svg>
+        <span>AI 状态指示灯</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="overview">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+        </svg>
+        <span>总览与系统时间</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="pinout">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="4" width="14" height="16" rx="2" />
+          <path d="M2 8h3M2 12h3M2 16h3M19 8h3M19 12h3M19 16h3" />
+        </svg>
+        <span>插口与引脚图</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="wireless">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+          <line x1="12" y1="20" x2="12.01" y2="20" />
+        </svg>
+        <span>Wi-Fi 与蓝牙</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="console">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 17 10 11 4 5" />
+          <line x1="12" y1="19" x2="20" y2="19" />
+        </svg>
+        <span>串口终端与双架构</span>
+      </button>
+    </nav>
+
+    <!-- Toast / Inline Feedback -->
+    <div id="banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- TAB 0: AI Agent LED Indicator -->
+      <section id="tab-ai" class="tab-panel active">
+        <div class="grid-2">
+          <!-- Left: Live Ring State & Agent Cards -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>IO14 环形灯带 · AI 实时状态</h3>
+                <span class="muted">优先级：报错(闪红) &gt; 待授权/提问(旋转+白红) &gt; 已完成(双闪+微底光) &gt; 进行中(彗星) &gt; 空闲(变色呼吸)</span>
+              </div>
+              <div class="head-actions">
+                <button id="btnAiClearAll" class="btn btn-secondary btn-sm" type="button">全部清零 → 空闲</button>
+              </div>
+            </div>
+
+            <div class="ai-hero">
+              <div class="ring-preview-wrap">
+                <svg id="ringPreviewSvg" class="ring-svg" viewBox="0 0 180 180" aria-label="16灯环实时预览"></svg>
+                <div class="ring-center-label">
+                  <strong id="aiHeroState">空闲待机</strong>
+                  <span id="aiHeroAgent" class="mono muted">缓慢变色呼吸</span>
+                </div>
+              </div>
+              <div class="ai-hero-meta">
+                <div class="meta-line">
+                  <span class="metric-label">USB 串口心跳与自动恢复</span>
+                  <strong id="aiLinkStatus" class="mono">--</strong>
+                </div>
+                <div class="meta-line">
+                  <span class="metric-label">当前前台窗口（用于切窗自动已读）</span>
+                  <strong id="aiFgInfo" class="mono muted">--</strong>
+                </div>
+                <div class="meta-line">
+                  <span class="metric-label">同级轮播队列</span>
+                  <strong id="aiQueueInfo" class="mono muted">无活跃任务</strong>
+                </div>
+                <div class="hook-badges" id="aiHookBadges"></div>
+              </div>
+            </div>
+
+            <div id="aiAgentCards" class="agent-cards"></div>
+          </div>
+
+          <!-- Right: Effect Test Bench, Flash Settings & Event Log -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>灯效实机测试与断电记忆参数</h3>
+                <span class="muted">亮度与间隔会同步写入 ESP32 Flash，拔插电源/重连即生效</span>
+              </div>
+              <span id="aiModeBadge" class="tag tag-emerald">AI 指示灯模式</span>
+            </div>
+
+            <div class="test-section">
+              <div class="section-label">一键实机预览（直接点亮 IO14 灯环）</div>
+              <div class="test-btn-grid">
+                <button class="btn btn-secondary btn-sm" type="button" data-ai-test="idle" data-ai-agent="all">Idle · 缓慢变色呼吸</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-ai-test="running" data-ai-agent="antigravity">Antigravity · 蓝彗星</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-ai-test="completed" data-ai-agent="codex">Codex · 紫偶尔双闪</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-ai-test="needs_action" data-ai-agent="cursor">Cursor · 黄旋转警示</button>
+                <button class="btn btn-danger btn-sm" type="button" data-ai-test="error" data-ai-agent="antigravity">Error · 独立闪红</button>
+                <button class="btn btn-secondary btn-sm" type="button" id="btnAiTestRotate">多 Agent 同级轮播</button>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="slider-grid">
+              <div class="field">
+                <div class="field-head">
+                  <label for="aiBrightness">柔和亮度（Flash 断电记忆）</label>
+                  <span id="aiBrightnessVal" class="mono">24%</span>
+                </div>
+                <input id="aiBrightness" type="range" min="5" max="80" value="24" />
+              </div>
+              <div class="field">
+                <div class="field-head">
+                  <label for="aiDoubleBlink">「已完成」双闪间隔</label>
+                  <span id="aiDoubleBlinkVal" class="mono">3.6 s</span>
+                </div>
+                <input id="aiDoubleBlink" type="range" min="2000" max="6000" step="200" value="3600" />
+              </div>
+              <div class="field">
+                <div class="field-head">
+                  <label for="aiRotateMs">多 Agent 同级轮播周期</label>
+                  <span id="aiRotateMsVal" class="mono">3.5 s</span>
+                </div>
+                <input id="aiRotateMs" type="range" min="1500" max="8000" step="500" value="3500" />
+              </div>
+              <div class="field inline-field">
+                <label class="checkbox-row">
+                  <input id="chkAutoConnect" type="checkbox" checked />
+                  <span>插电即用（记住串口自动重连）</span>
+                </label>
+                <button id="btnForceAiMode" class="btn btn-ghost btn-sm" type="button">切回 AI 指示灯</button>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="panel-head compact">
+              <div>
+                <h3>实时状态事件流</h3>
+                <span class="muted">记录 Hook、Windows 系统通知与切回窗口自动清除事件</span>
+              </div>
+            </div>
+            <div id="aiEventsBox" class="events-box mono">等待 Agent 事件...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: Overview & System Time -->
+      <section id="tab-overview" class="tab-panel">
+        <div id="emptyPrompt" class="empty-card">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22v-5" />
+              <path d="M9 8V2" />
+              <path d="M15 8V2" />
+              <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
+            </svg>
+          </div>
+          <div>
+            <h2>等待连接开发板（支持自动回连或手动扫描）</h2>
+            <p>开启「插电即用」后，后台服务会自动连接记住的串口（或自动识别单个 ESP32 串口）。烧录固件前可点击顶部 <strong>「释放串口」</strong> 临时让出 COM 口。</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Hardware Info Panel -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>开发板硬件参数</h3>
+                <span class="muted">实时采集芯片、算力、存储与内存水位</span>
+              </div>
+              <div class="head-actions">
+                <button id="btnRefreshSys" class="btn btn-ghost btn-sm" type="button">刷新参数</button>
+                <button id="btnRebootBoard" class="btn btn-ghost btn-sm" type="button">软重启</button>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-tile">
+                <span class="metric-label">芯片型号</span>
+                <strong id="mChip" class="metric-val mono">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">当前固件架构</span>
+                <strong id="mRuntime" class="metric-val mono">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">CPU 主频</span>
+                <strong id="mCpu" class="metric-val mono">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">芯片 MAC</span>
+                <strong id="mMac" class="metric-val mono">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Flash 总容量</span>
+                <strong id="mFlash" class="metric-val mono">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">内核温度 / 运行时长</span>
+                <strong id="mTempUptime" class="metric-val mono">--</strong>
+              </div>
+            </div>
+
+            <div class="bars-stack">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>堆内存占用 (RAM)</span>
+                  <span id="mRamText" class="mono muted">--</span>
+                </div>
+                <div class="progress-track"><div id="mRamBar" class="progress-fill" style="width: 0%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>文件系统 / 程序空间 (Flash FS)</span>
+                  <span id="mFsText" class="mono muted">--</span>
+                </div>
+                <div class="progress-track"><div id="mFsBar" class="progress-fill accent-sky" style="width: 0%"></div></div>
+              </div>
+            </div>
+
+            <div class="cap-row" id="capBadges"></div>
+          </div>
+
+          <!-- System Time Panel -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>系统时间与 RTC 校时</h3>
+                <span class="muted">查看开发板内置 RTC 时钟，支持电脑一键校时或 Wi-Fi NTP 校时</span>
+              </div>
+              <span id="timeSyncBadge" class="tag tag-muted">未同步</span>
+            </div>
+
+            <div class="clock-display">
+              <div class="clock-block">
+                <span class="metric-label">ESP32 板载 RTC 时间</span>
+                <div id="boardClock" class="clock-big mono">---- -- -- --:--:--</div>
+              </div>
+              <div class="clock-subgrid">
+                <div>
+                  <span class="metric-label">本机电脑时间</span>
+                  <div id="hostClock" class="mono">--</div>
+                </div>
+                <div>
+                  <span class="metric-label">板卡连续运行时长</span>
+                  <div id="boardUptime" class="mono">--</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button id="btnSyncPcTime" class="btn btn-primary" type="button">同步电脑时间到 ESP32</button>
+              <button id="btnSyncNtp" class="btn btn-secondary" type="button">通过 Wi-Fi NTP 校时</button>
+              <button id="btnReadTime" class="btn btn-ghost" type="button">读取时间</button>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- Quick IO14 Ring Control -->
+            <div class="panel-head compact">
+              <div>
+                <h3>IO14 环形灯带手动模式控制台</h3>
+                <span class="muted">支持在线切换 AI 指示灯或手动灯效，自动写入 Flash 记忆</span>
+              </div>
+              <span id="ledStatusTag" class="tag tag-emerald">IO14 · 16 LED</span>
+            </div>
+
+            <div class="mode-pills mode-pills-5" id="ledModePills">
+              <button type="button" class="pill active" data-led-mode="ai_indicator">AI 指示灯</button>
+              <button type="button" class="pill" data-led-mode="rainbow_flow">七彩追随</button>
+              <button type="button" class="pill" data-led-mode="breathe">单色呼吸</button>
+              <button type="button" class="pill" data-led-mode="solid">柔和常亮</button>
+              <button type="button" class="pill" data-led-mode="off">关闭灯环</button>
+            </div>
+
+            <div class="slider-grid">
+              <div class="field">
+                <div class="field-head">
+                  <label for="ledBrightness">最大亮度</label>
+                  <span id="ledBrightnessVal" class="mono">24%</span>
+                </div>
+                <input id="ledBrightness" type="range" min="5" max="100" value="24" />
+              </div>
+              <div class="field">
+                <div class="field-head">
+                  <label for="ledPeriod">单圈周期</label>
+                  <span id="ledPeriodVal" class="mono">2400 ms</span>
+                </div>
+                <input id="ledPeriod" type="range" min="600" max="6000" step="100" value="2400" />
+              </div>
+              <div class="field">
+                <div class="field-head">
+                  <label for="ledSpread">前后色差跨度</label>
+                  <span id="ledSpreadVal" class="mono">0.62</span>
+                </div>
+                <input id="ledSpread" type="range" min="0" max="120" value="62" />
+              </div>
+              <div class="field inline-field">
+                <div>
+                  <label for="ledColorPicker">单色模式颜色</label>
+                  <input id="ledColorPicker" type="color" value="#147dff" />
+                </div>
+                <button id="btnLedReverse" class="btn btn-secondary btn-sm" type="button">切换旋转方向</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Pinout & Interfaces -->
+      <section id="tab-pinout" class="tab-panel">
+        <div class="pinout-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>YUROBOT ESP32-EZ 扩展底板实时插口图</h3>
+                <span class="muted">点击任意引脚查看电气能力、实时读写或登记外接设备</span>
+              </div>
+              <div class="head-actions">
+                <button id="btnRefreshGpio" class="btn btn-secondary btn-sm" type="button">刷新所有引脚电平</button>
+                <button id="btnScanI2c" class="btn btn-primary btn-sm" type="button">扫描右下角 I2C 插口</button>
+              </div>
+            </div>
+
+            <div class="board-stage">
+              <div class="pin-column" id="leftPinCol" aria-label="左侧排针"></div>
+
+              <div class="pcb-center">
+                <div class="pcb-antenna">
+                  <span>2.4GHz PCB ANTENNA</span>
+                </div>
+                <div class="pcb-shield">
+                  <div class="shield-brand">ESPRESSIF</div>
+                  <div class="shield-chip">ESP32-WROOM-32D</div>
+                  <div class="shield-meta">Dual Core · Wi-Fi · BT/BLE</div>
+                </div>
+                <div class="pcb-leds">
+                  <div class="board-led">
+                    <span class="led-dot on-blue"></span>
+                    <span>PWR</span>
+                  </div>
+                  <button id="btnToggleIo2" class="board-led clickable" type="button" title="点击切换板载 IO2 指示灯">
+                    <span id="io2Dot" class="led-dot"></span>
+                    <span>IO2 LED</span>
+                  </button>
+                </div>
+                <div class="pcb-silk">ESP32-EZ Board</div>
+                <div class="pcb-buttons">
+                  <button id="btnPcbReset" class="pcb-btn" type="button" title="触发硬件 RTS 复位">RESET</button>
+                  <div class="pcb-usb">USB-C<br/><small>CH340</small></div>
+                  <div class="pcb-btn static" title="底层烧录按键 (IO0)">FLASH</div>
+                </div>
+                <div class="pcb-expansion-ports">
+                  <div class="exp-port">
+                    <span class="exp-badge amber">5V / 3.3V</span>
+                    <small>左下角供电排针</small>
+                  </div>
+                  <div class="exp-port">
+                    <span class="exp-badge sky">I2C 4P</span>
+                    <small>SCL 22 · SDA 21</small>
+                  </div>
+                  <div class="exp-port">
+                    <span class="exp-badge muted">DC 7-12V</span>
+                    <small>外接稳压口</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pin-column right" id="rightPinCol" aria-label="右侧排针"></div>
+            </div>
+
+            <div class="i2c-box">
+              <div class="i2c-head">
+                <strong>I2C 总线探测结果 (SCL=IO22, SDA=IO21)</strong>
+                <span id="i2cSummary" class="muted mono">点击上方「扫描右下角 I2C 插口」探测已接模块</span>
+              </div>
+              <div id="i2cDevices" class="i2c-list"></div>
+            </div>
+          </div>
+
+          <div class="panel inspector-panel">
+            <div class="panel-head">
+              <div>
+                <h3 id="inspTitle">引脚检查器</h3>
+                <span id="inspSub" class="muted">在左侧底板图上点选任意 IO 引脚</span>
+              </div>
+              <span id="inspLevelTag" class="tag tag-muted">--</span>
+            </div>
+
+            <div id="inspBody" class="inspector-body">
+              <div class="insp-caps" id="inspCaps"></div>
+
+              <div class="insp-section">
+                <div class="section-label">实时电学操作</div>
+                <div class="btn-row wrap">
+                  <button id="btnPinHigh" class="btn btn-primary btn-sm" type="button">输出高电平 (1)</button>
+                  <button id="btnPinLow" class="btn btn-secondary btn-sm" type="button">输出低电平 (0)</button>
+                  <button id="btnPinReadDigital" class="btn btn-ghost btn-sm" type="button">读数字电平</button>
+                  <button id="btnPinReadAdc" class="btn btn-ghost btn-sm" type="button">读 ADC 电压</button>
+                  <button id="btnPinReadTouch" class="btn btn-ghost btn-sm" type="button">读电容触摸</button>
+                </div>
+                <div id="inspReadout" class="readout-box mono">等待操作...</div>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="insp-section">
+                <div class="section-label">插口外接设备登记（本地持久化保存）</div>
+                <div class="field">
+                  <label for="noteDevice">接入设备名称</label>
+                  <input id="noteDevice" type="text" placeholder="例如：WS2812B 16灯环 / EC11 旋钮 / 舵机" />
+                </div>
+                <div class="field">
+                  <label for="noteBus">信号类型 / 协议</label>
+                  <input id="noteBus" type="text" placeholder="例如：RMT / I2C / PWM / Touch / ADC" />
+                </div>
+                <div class="field">
+                  <label for="noteRemark">备注</label>
+                  <input id="noteRemark" type="text" placeholder="接线颜色、供电电压等" />
+                </div>
+                <div class="btn-row">
+                  <button id="btnSavePinNote" class="btn btn-primary btn-sm" type="button">保存插口标注</button>
+                  <button id="btnDeletePinNote" class="btn btn-ghost btn-sm" type="button">清除标注</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Wi-Fi & Bluetooth -->
+      <section id="tab-wireless" class="tab-panel">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Wi-Fi 控制中心 (2.4 GHz)</h3>
+                <span class="muted">实时查看连网状态、手动扫描周边热点并配网（预留 Wi-Fi 无线状态推送）</span>
+              </div>
+              <div class="head-actions">
+                <button id="btnWifiStatus" class="btn btn-ghost btn-sm" type="button">刷新状态</button>
+                <button id="btnWifiScan" class="btn btn-primary btn-sm" type="button">扫描周边 Wi-Fi</button>
+              </div>
+            </div>
+
+            <div class="metrics-grid compact">
+              <div class="metric-tile">
+                <span class="metric-label">STA 连接状态</span>
+                <strong id="wStaState" class="metric-val mono">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">局域网 IP / 信号</span>
+                <strong id="wStaIp" class="metric-val mono">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">STA MAC</span>
+                <strong id="wStaMac" class="metric-val mono">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">AP 热点状态</span>
+                <strong id="wApState" class="metric-val mono">--</strong>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="wifiSsid">Wi-Fi 名称 (SSID · 仅 2.4GHz)</label>
+                <input id="wifiSsid" type="text" placeholder="输入或点击下方扫描结果自动填充" />
+              </div>
+              <div class="field">
+                <label for="wifiPass">Wi-Fi 密码</label>
+                <input id="wifiPass" type="password" placeholder="输入密码（开放网络留空）" />
+              </div>
+            </div>
+            <div class="wifi-saved-bar">
+              <label class="checkbox-row">
+                <input id="wifiRemember" type="checkbox" checked />
+                <span>保存到板载 Flash，断电/重启后自动回连</span>
+              </label>
+              <span id="wifiSavedTag" class="tag tag-muted">未保存 Wi-Fi</span>
+            </div>
+            <div class="btn-row wrap">
+              <button id="btnWifiConnect" class="btn btn-primary btn-sm" type="button">连接 Wi-Fi</button>
+              <button id="btnWifiDisconnect" class="btn btn-secondary btn-sm" type="button">断开 Wi-Fi</button>
+              <button id="btnWifiAutoToggle" class="btn btn-ghost btn-sm" type="button">开/关开机自动连</button>
+              <button id="btnWifiForget" class="btn btn-ghost btn-sm" type="button">忘记已存 Wi-Fi</button>
+              <button id="btnWifiApToggle" class="btn btn-ghost btn-sm" type="button">开/关板载 AP 热点</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>热点名称 (SSID)</th>
+                    <th>信道</th>
+                    <th>加密</th>
+                    <th>信号强度</th>
+                  </tr>
+                </thead>
+                <tbody id="wifiListBody">
+                  <tr><td colspan="4" class="muted center">点击「扫描周边 Wi-Fi」查看附近 2.4GHz 网络</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>蓝牙 / BLE 控制中心</h3>
+                <span class="muted">控制 BLE 射频开关、扫描周边蓝牙设备</span>
+              </div>
+              <div class="head-actions">
+                <button id="btnBleToggle" class="btn btn-secondary btn-sm" type="button">开启 / 关闭 BLE</button>
+                <button id="btnBleScan" class="btn btn-primary btn-sm" type="button">扫描周边 BLE</button>
+              </div>
+            </div>
+
+            <div class="metrics-grid compact">
+              <div class="metric-tile">
+                <span class="metric-label">BLE 射频状态</span>
+                <strong id="bActive" class="metric-val mono">--</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">BLE MAC 地址</span>
+                <strong id="bMac" class="metric-val mono">--</strong>
+              </div>
+            </div>
+
+            <div id="bleRuntimeNote" class="info-callout">
+              原版 ESP32-WROOM-32D 硬件支持 BLE 4.2 + 经典蓝牙 BR/EDR。MicroPython 下可直接控制与扫描 BLE；切换到本仓库的 C++ 固件后，可继续使用本工作台并挂载 NimBLE HID / 经典蓝牙 iOS 快捷指令触发器。
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>设备名称</th>
+                    <th>蓝牙 MAC</th>
+                    <th>信号强度 (RSSI)</th>
+                  </tr>
+                </thead>
+                <tbody id="bleListBody">
+                  <tr><td colspan="3" class="muted center">点击「扫描周边 BLE」发现附近蓝牙设备</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Serial Console & Dual Architecture -->
+      <section id="tab-console" class="tab-panel">
+        <div class="console-layout">
+          <div class="panel terminal-panel">
+            <div class="panel-head">
+              <div>
+                <h3>实时串口终端</h3>
+                <span class="muted">自动分流 @WB 协议帧与普通固件 print / Serial.println 日志</span>
+              </div>
+              <div class="head-actions">
+                <button id="btnSendPing" class="btn btn-ghost btn-sm" type="button">发 @WB Ping</button>
+                <button id="btnTermReset" class="btn btn-ghost btn-sm" type="button">硬件复位</button>
+                <button id="btnClearLogs" class="btn btn-ghost btn-sm" type="button">清空日志</button>
+              </div>
+            </div>
+
+            <div id="terminalOut" class="terminal-out mono"></div>
+
+            <form id="rawSendForm" class="terminal-input-row">
+              <input id="rawCmdInput" type="text" class="mono" placeholder='输入任意串口文本或 @WB:{"id":99,"cmd":"ai.get"} 回车发送' />
+              <button class="btn btn-primary btn-sm" type="submit">发送</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>MicroPython &amp; C++ 双路线接入说明</h3>
+                <span class="muted">同一套 ESPWB v1 JSON 串口协议，AI 指示灯已双栈同步</span>
+              </div>
+            </div>
+            <div class="arch-cards">
+              <div class="arch-card">
+                <div class="arch-head">
+                  <strong>MicroPython 路线（当前已运行）</strong>
+                  <span class="tag tag-emerald">即插即用</span>
+                </div>
+                <p>固件脚本位于 <code>firmware/micropython/main.py</code>，默认驱动 <code>IO14</code> 16灯环并持久化到 Flash <code>/led_cfg.json</code>，断电插电即自动进入变色呼吸待机。</p>
+                <p class="muted">PC 端轻量后台守护进程默认记住上次串口自动重连，每 3 秒发心跳并在事件到达时毫秒级推送 <code>ai.sync</code>。</p>
+              </div>
+
+              <div class="arch-card">
+                <div class="arch-head">
+                  <strong>C++ Arduino / PlatformIO 路线</strong>
+                  <span class="tag tag-sky">已内置完整固件</span>
+                </div>
+                <p>位于 <code>firmware/cpp-arduino/src/main.cpp</code>，已同步升级 <code>IO14</code>、NVS 断电记忆与全部 5 种 AI 状态灯效。</p>
+                <p class="muted">未来如拓展 Wi-Fi HTTP/MQTT 状态推送或蓝牙快捷指令触发，可直接基于 C++ 固件无缝升级。</p>
+              </div>
+
+              <div class="arch-card">
+                <div class="arch-head">
+                  <strong>启动 ROM 解析信息</strong>
+                  <span class="tag tag-muted">Raw 兼容</span>
+                </div>
+                <pre id="bootInfoPre" class="code-box mono">暂无启动日志解析数据</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

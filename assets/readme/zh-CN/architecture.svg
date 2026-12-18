@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">零云端本地链路架构</title>
+  <desc id="desc">四阶段纯本地通信链路：AI Agent 生命周期钩子与系统通知经本地 Python 守护进程和 ESPWB/1 USB 串口驱动 ESP32 IO14 灯环。</desc>
+
+  <rect x="1" y="1" width="1198" height="318" rx="22" fill="#0b0e13" stroke="#253042" stroke-width="1.5"/>
+
+  <text x="42" y="54" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700">零云端本地链路架构 · 从 Agent 钩子到物理灯环</text>
+  <text x="1158" y="52" text-anchor="end" fill="#10b981" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600">100% LOCAL · NO CLOUD · NO TELEMETRY</text>
+
+  <g id="stage-01">
+    <rect x="42" y="84" width="242" height="204" rx="14" fill="#121720" stroke="#253042" stroke-width="1.3"/>
+    <rect x="58" y="102" width="40" height="28" rx="7" fill="#147dff" fill-opacity="0.16" stroke="#147dff" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="78" y="122" text-anchor="middle" fill="#147dff" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">01</text>
+    <text x="110" y="123" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">AI Agents</text>
+    <line x1="58" y1="142" x2="268" y2="142" stroke="#1f2937" stroke-width="1.2"/>
+    <text x="60" y="176" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• Hooks (stdin JSON)</text>
+    <text x="60" y="208" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• Win32 Toast 兜底</text>
+    <text x="60" y="240" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 切窗自动消已读</text>
+    <text x="163.0" y="272" text-anchor="middle" fill="#8b9bb4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5">Antigravity / Codex / Cursor</text>
+  </g>
+  <g id="stage-02">
+    <rect x="333" y="84" width="242" height="204" rx="14" fill="#121720" stroke="#253042" stroke-width="1.3"/>
+    <rect x="349" y="102" width="40" height="28" rx="7" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="369" y="122" text-anchor="middle" fill="#10b981" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">02</text>
+    <text x="401" y="123" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">Local Daemon</text>
+    <line x1="349" y1="142" x2="559" y2="142" stroke="#1f2937" stroke-width="1.2"/>
+    <text x="351" y="176" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 127.0.0.1:8765</text>
+    <text x="351" y="208" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• Python 3.10+ 串口桥接</text>
+    <text x="351" y="240" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 2.5s 串口自动回连</text>
+    <text x="454.0" y="272" text-anchor="middle" fill="#8b9bb4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5">无黑窗驻留 · Web 控制台</text>
+  </g>
+  <g id="stage-03">
+    <rect x="624" y="84" width="242" height="204" rx="14" fill="#121720" stroke="#253042" stroke-width="1.3"/>
+    <rect x="640" y="102" width="40" height="28" rx="7" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="660" y="122" text-anchor="middle" fill="#38bdf8" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">03</text>
+    <text x="692" y="123" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">ESPWB/1</text>
+    <line x1="640" y1="142" x2="850" y2="142" stroke="#1f2937" stroke-width="1.2"/>
+    <text x="642" y="176" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• @WB: 行分隔 JSON</text>
+    <text x="642" y="208" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 115200 bps 串口</text>
+    <text x="642" y="240" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• 3s 心跳 / 12s 兜底</text>
+    <text x="745.0" y="272" text-anchor="middle" fill="#8b9bb4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5">CH340 / CP210x / USB</text>
+  </g>
+  <g id="stage-04">
+    <rect x="915" y="84" width="242" height="204" rx="14" fill="#121720" stroke="#253042" stroke-width="1.3"/>
+    <rect x="931" y="102" width="40" height="28" rx="7" fill="#a82aff" fill-opacity="0.16" stroke="#a82aff" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="951" y="122" text-anchor="middle" fill="#a82aff" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700">04</text>
+    <text x="983" y="123" fill="#e6edf7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700">ESP32 Board</text>
+    <line x1="931" y1="142" x2="1141" y2="142" stroke="#1f2937" stroke-width="1.2"/>
+    <text x="933" y="176" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• MicroPython &amp; C++</text>
+    <text x="933" y="208" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• Flash / NVS 记忆</text>
+    <text x="933" y="240" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18.5">• IO14 16-LED 驱动</text>
+    <text x="1036.0" y="272" text-anchor="middle" fill="#8b9bb4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15.5">GPIO · I2C · Wi-Fi · BLE</text>
+  </g>
+  <g id="arrow-1">
+    <line x1="290" y1="186.0" x2="319" y2="186.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="327,186.0 318,180.5 318,191.5" fill="#94a3b8"/>
+    <text x="308.5" y="174.0" text-anchor="middle" fill="#94a3b8" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="600">HTTP</text>
+  </g>
+  <g id="arrow-2">
+    <line x1="581" y1="186.0" x2="610" y2="186.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="618,186.0 609,180.5 609,191.5" fill="#94a3b8"/>
+    <text x="599.5" y="174.0" text-anchor="middle" fill="#94a3b8" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="600">USB</text>
+  </g>
+  <g id="arrow-3">
+    <line x1="872" y1="186.0" x2="901" y2="186.0" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="909,186.0 900,180.5 900,191.5" fill="#94a3b8"/>
+    <text x="890.5" y="174.0" text-anchor="middle" fill="#94a3b8" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="600">RMT</text>
+  </g>
+</svg>

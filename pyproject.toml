@@ -1,0 +1,11 @@
+[project]
+name = "esp32-workbench"
+version = "0.1.0"
+description = "Firmware-agnostic (MicroPython & C++) visual hardware workbench for ESP32 boards"
+requires-python = ">=3.10"
+dependencies = [
+    "pyserial>=3.5",
+]
+
+[project.scripts]
+esp32-workbench = "host.server:main"

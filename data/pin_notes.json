@@ -1,0 +1,22 @@
+{
+  "14": {
+    "device": "WS2812B 16颗环形灯带 (AI指示灯)",
+    "bus": "RMT/NeoPixel",
+    "note": "信号线接 IO14"
+  },
+  "2": {
+    "device": "板载蓝色状态灯",
+    "bus": "GPIO",
+    "note": "ESP32-EZ 板载 IO2 LED"
+  },
+  "21": {
+    "device": "I2C 数据线 (SDA)",
+    "bus": "I2C",
+    "note": "底板右下角 4P I2C 口"
+  },
+  "22": {
+    "device": "I2C 时钟线 (SCL)",
+    "bus": "I2C",
+    "note": "底板右下角 4P I2C 口"
+  }
+}

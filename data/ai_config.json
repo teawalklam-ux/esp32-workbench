@@ -1,0 +1,63 @@
+{
+  "enabled": true,
+  "rotate_ms": 3500,
+  "double_blink_interval_ms": 3600,
+  "heartbeat_timeout_ms": 12000,
+  "running_stale_sec": 1200,
+  "focus_dwell_sec": 0.9,
+  "wpn_enabled": true,
+  "agents": {
+    "antigravity": {
+      "label": "Antigravity",
+      "enabled": true,
+      "color": [
+        20,
+        125,
+        255
+      ],
+      "hex": "#147dff",
+      "processes": [
+        "antigravity.exe"
+      ]
+    },
+    "codex": {
+      "label": "Codex",
+      "enabled": true,
+      "color": [
+        168,
+        42,
+        255
+      ],
+      "hex": "#a82aff",
+      "processes": [
+        "codex.exe"
+      ]
+    },
+    "cursor": {
+      "label": "Cursor",
+      "enabled": true,
+      "color": [
+        255,
+        195,
+        0
+      ],
+      "hex": "#ffc300",
+      "processes": [
+        "cursor.exe"
+      ]
+    },
+    "grok": {
+      "label": "Grok Bot",
+      "enabled": false,
+      "color": [
+        255,
+        115,
+        0
+      ],
+      "hex": "#ff7300",
+      "processes": [
+        "grok bot.exe"
+      ]
+    }
+  }
+}
