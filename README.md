@@ -27,6 +27,29 @@
   <a href="./protocol.md">ESPWB/1 Protocol</a>
 </p>
 
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./assets/readme/photos/esp32-dev-board.jpg" width="240" alt="Reference photo of a common ESP32 development board with a metal-shielded module, pin headers, micro-USB, and EN and BOOT buttons. Not this project's assembled hardware.">
+      <br>
+      <sub>Common ESP32 development board</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./assets/readme/photos/ws2812-16-led-ring.jpg" width="240" alt="Reference photo of an Adafruit NeoPixel ring with 16 WS2812 5050 LEDs. Not this project's assembled hardware.">
+      <br>
+      <sub>16-LED WS2812 ring</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <em>Reference photos of the kind of board and 16-LED addressable ring this project uses. They are not photographs of this repository's assembled hardware, and they do not show the five light states.</em><br>
+  Board: <a href="https://commons.wikimedia.org/wiki/File:ESP32.jpg">“ESP32”</a> by <a href="https://commons.wikimedia.org/wiki/User:Edwiyanto">Edwiyanto</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+  Ring: <a href="https://commons.wikimedia.org/wiki/File:12664-01a.jpg">“NeoPixel Ring — 16 × WS2812”</a> by <a href="https://www.sparkfun.com/products/12664">SparkFun Electronics</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
+  The ring photo is labeled WS2812; this firmware drives that same 16-LED ring as WS2812B.
+  <a href="./assets/readme/photos/CREDITS.md">Image credits</a>.
+</p>
+
 ---
 
 ## What it is for
@@ -67,6 +90,8 @@ All traffic stays strictly between `127.0.0.1:8765` and your local USB serial po
 - **LED ring**: 16-LED WS2812B, data line on **`IO14`** by default (reconfigurable in the web UI and persisted to Flash/NVS)
 - **Serial**: [`ESPWB/1`](./protocol.md) at **115200** baud
 - **Host**: Python 3.10+ (`pyproject.toml` depends on `pyserial`). Windows additionally supports window-focus auto-clear, read-only Toast notification fallback, and silent background autostart
+
+The photographs under the title are reference images of a common ESP32 development board and a 16-LED WS2812 ring. They are not this project's build. Details and licenses are in [assets/readme/photos/CREDITS.md](./assets/readme/photos/CREDITS.md).
 
 <p align="center">
   <img src="./assets/readme/wiring.svg" width="100%" alt="Signal diagram: host USB serial at 115200 baud into the ESP32, and GPIO14 (IO14) as the data line of a 16-LED WS2812B ring. Ring power and level shifting are not specified.">

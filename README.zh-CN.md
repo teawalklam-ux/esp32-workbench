@@ -27,6 +27,29 @@
   <a href="./protocol.md">ESPWB/1 协议</a>
 </p>
 
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./assets/readme/photos/esp32-dev-board.jpg" width="240" alt="常见 ESP32 开发板的参考照片：金属屏蔽模块、排针、Micro-USB，以及 EN 和 BOOT 按键。不是本项目组装好的实物。">
+      <br>
+      <sub>常见 ESP32 开发板</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./assets/readme/photos/ws2812-16-led-ring.jpg" width="240" alt="Adafruit NeoPixel 灯环的参考照片，上面是 16 颗 WS2812 5050 灯珠。不是本项目组装好的实物。">
+      <br>
+      <sub>16 颗 WS2812 灯环</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <em>这是本项目所用那一类开发板和 16 颗可寻址灯环的参考照片，不是本仓库组装好的实物，也没有展示五种灯效。</em><br>
+  开发板：<a href="https://commons.wikimedia.org/wiki/User:Edwiyanto">Edwiyanto</a> 的 <a href="https://commons.wikimedia.org/wiki/File:ESP32.jpg">“ESP32”</a>，<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh">CC BY-SA 4.0</a>。
+  灯环：<a href="https://www.sparkfun.com/products/12664">SparkFun Electronics</a> 的 <a href="https://commons.wikimedia.org/wiki/File:12664-01a.jpg">“NeoPixel Ring — 16 × WS2812”</a>，<a href="https://creativecommons.org/licenses/by/2.0/deed.zh">CC BY 2.0</a>。
+  灯环原图标注的是 WS2812；本仓库固件驱动的是同一类 16 颗灯环，写为 WS2812B。
+  <a href="./assets/readme/photos/CREDITS.md">图片署名</a>。
+</p>
+
 ---
 
 ## 它解决什么问题
@@ -67,6 +90,8 @@
 - **灯环**：16 颗 WS2812B 环形灯带，信号线默认接 **`IO14`**（可在网页控制台修改并写入 Flash/NVS 断电记忆）
 - **串口**：[`ESPWB/1`](./protocol.md)，波特率 **115200**
 - **系统**：Python 3.10+（`pyproject.toml` 依赖 `pyserial`）。Windows 额外支持切窗自动已读、Toast 通知兜底与无黑窗开机自启
+
+标题下方的两张照片是常见 ESP32 开发板和 16 颗 WS2812 灯环的参考图，不是本项目组装好的实物。出处和许可证见 [assets/readme/photos/CREDITS.md](./assets/readme/photos/CREDITS.md)。
 
 <p align="center">
   <img src="./assets/readme/zh-CN/wiring.svg" width="100%" alt="信号示意图：主机以 115200 波特率 USB 串口连接 ESP32，GPIO14（IO14）作为 16 颗 WS2812B 灯环的信号线。灯环供电和电平转换未作规定。">
