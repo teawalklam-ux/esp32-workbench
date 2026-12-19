@@ -3,7 +3,15 @@
 </p>
 
 <p align="center">
-  <strong>Turn an ESP32 and a 16-LED WS2812B ring into a physical status beacon for your AI coding agents—paired with a local dual-firmware hardware workbench.</strong>
+  <strong>A 16-LED WS2812B desk beacon that shows what your AI coding agents are doing — plus a local ESP32 hardware workbench.</strong>
+</p>
+
+<p align="center">
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-22c55e"></a>
+  <img alt="Board: ESP32" src="https://img.shields.io/badge/board-ESP32-3b82f6">
+  <img alt="Firmware: MicroPython or C++" src="https://img.shields.io/badge/firmware-MicroPython%20%7C%20C%2B%2B-f59e0b">
+  <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows-64748b">
+  <img alt="Requires Python 3.10 or newer" src="https://img.shields.io/badge/python-3.10%2B-3776AB">
 </p>
 
 <p align="center">
@@ -15,10 +23,13 @@
   <a href="#priority-light-grammar">Light Grammar</a> ·
   <a href="#connecting-agent-hooks">Agent Hooks</a> ·
   <a href="#hardware-workbench">Hardware Workbench</a> ·
+  <a href="#faq">FAQ</a> ·
   <a href="./protocol.md">ESPWB/1 Protocol</a>
 </p>
 
 ---
+
+## What it is for
 
 When running **Antigravity, Codex, and Cursor** in parallel, switching away from your editor makes it easy to miss an approval prompt, a finished run, or an unexpected failure. **ESP32 Workbench** runs a lightweight local daemon that listens to agent lifecycle hooks and OS notifications, driving a 16-LED WS2812B ring over USB serial—**100% local, zero cloud, plug-and-play**.
 
@@ -50,20 +61,59 @@ All traffic stays strictly between `127.0.0.1:8765` and your local USB serial po
 
 ## Quick Start
 
-### 1. Hardware & Requirements
+### 1. Hardware
 
-- **Board**: ESP32 development board (default pin map targets `ESP32-WROOM-32D`; compatible with standard ESP32 boards)
-- **LED Ring**: 16-LED WS2812B ring connected to **`IO14`** by default (reconfigurable in the web UI and persisted to Flash/NVS)
-- **Host**: Python 3.10+ (Windows additionally supports window-focus auto-clear, read-only Toast notification fallback, and silent background autostart)
+- **Board**: ESP32 development board (default pin map targets `ESP32-WROOM-32D`; both firmwares report board profile `yurobot-esp32-ez`; compatible with standard ESP32 boards)
+- **LED ring**: 16-LED WS2812B, data line on **`IO14`** by default (reconfigurable in the web UI and persisted to Flash/NVS)
+- **Serial**: [`ESPWB/1`](./protocol.md) at **115200** baud
+- **Host**: Python 3.10+ (`pyproject.toml` depends on `pyserial`). Windows additionally supports window-focus auto-clear, read-only Toast notification fallback, and silent background autostart
 
-### 2. Flash Firmware (MicroPython or C++)
+<p align="center">
+  <img src="./assets/readme/wiring.svg" width="100%" alt="Signal diagram: host USB serial at 115200 baud into the ESP32, and GPIO14 (IO14) as the data line of a 16-LED WS2812B ring. Ring power and level shifting are not specified.">
+</p>
 
-Both firmware targets implement the exact same [`ESPWB/1`](./protocol.md) serial protocol, all 5 LED states, and power-loss Flash/NVS persistence:
+The drawing is the connection this repository documents: ring **data** to **IO14**, from `firmware/micropython/main.py`, `firmware/cpp-arduino/src/main.cpp`, and `data/pin_notes.json`. It does not specify ring VCC, ground, or a level shifter.
 
-- **MicroPython**: Flash standard MicroPython to your ESP32, upload `firmware/micropython/main.py` to the board root, and reset.
-- **C++ (Arduino)**: Open `firmware/cpp-arduino/` in your Arduino/PlatformIO toolchain, build, and upload.
+### 2. Flash one firmware
 
-### 3. Run the Local Daemon & Web Console
+Both firmware trees implement the same [`ESPWB/1`](./protocol.md) protocol, all 5 LED states, and power-loss Flash/NVS persistence. If the daemon is already holding the COM port, open `http://127.0.0.1:8765` and click **释放串口** (Release Port) before flashing. After the upload, click **恢复自动回连** (Resume auto-connect). The web console labels are Chinese.
+
+#### MicroPython
+
+The board program in this repo is the script [`firmware/micropython/main.py`](./firmware/micropython/main.py). A chip firmware image and an esptool command line are not included. `host/server.py` names `esptool` and `mpremote` only as the tools that need the port released.
+
+1. Flash a standard MicroPython build for your ESP32 with the tool you already use.
+2. Copy `firmware/micropython/main.py` to the board filesystem root and reset. On boot it prints a line starting with `ESP32 Workbench Agent READY` and starts `LedRingController(pin=14, num_leds=16)`.
+
+#### C++ (Arduino / PlatformIO)
+
+Open [`firmware/cpp-arduino/`](./firmware/cpp-arduino/) and upload the `esp32dev` environment. `platformio.ini` is the project file:
+
+| Setting | Value |
+| --- | --- |
+| environment | `esp32dev` |
+| platform | `espressif32` |
+| board | `esp32dev` |
+| framework | `arduino` |
+| monitor speed | `115200` |
+| upload speed | `460800` |
+| libraries | `bblanchon/ArduinoJson@^7.2.0`, `adafruit/Adafruit NeoPixel@^1.12.3` |
+
+[`firmware/cpp-arduino/src/main.cpp`](./firmware/cpp-arduino/src/main.cpp) calls `Serial.begin(115200)` and uses LED pin `14` with `16` pixels. This repository does not include a PlatformIO or Arduino CLI invocation, and it does not publish a compiled `.bin`.
+
+### 3. Run the local daemon and web console
+
+On Windows, install into the virtualenv that `start-daemon.vbs` looks up (`.venv\Scripts\pythonw.exe`):
+
+```bat
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -e .
+.venv\Scripts\python.exe -m host.server
+```
+
+Open `http://127.0.0.1:8765`. Scan serial ports, connect, and use the on-page preview to light all 5 states on the ring. Brightness and timing can be saved to Flash.
+
+On another system, use the same entry point with a Python 3.10+ virtualenv. The `.vbs`, `.bat`, and `.ps1` files are Windows launchers.
 
 ```bash
 python -m venv .venv
@@ -71,17 +121,17 @@ pip install -e .
 python -m host.server
 ```
 
-Open `http://127.0.0.1:8765` to scan serial ports, test all 5 LED states live on hardware, and save brightness or timing preferences to Flash.
-
 **Windows silent background mode**:
 
-- Run `start-daemon.vbs` to stay resident via `pythonw.exe` without a console window (automatically reconnects to USB every 2.5s).
-- Run `install-autostart.ps1` to enable launch at login (or `uninstall-autostart.ps1` to remove).
-- Run `start-workbench.bat` whenever you want to open the web console. Before flashing new firmware, click **Release Port** in the top bar to free the COM port temporarily.
+- Run `start-daemon.vbs` to stay resident via `.venv\Scripts\pythonw.exe -m host.server` without a console window. The daemon reconnects to USB every 2.5 seconds.
+- Run `install-autostart.ps1` to add a per-user Startup shortcut named `ESP32-AI-Indicator.lnk`. Run `uninstall-autostart.ps1` to remove that shortcut.
+- Run `start-workbench.bat` to open the web console. It starts the daemon first when `http://127.0.0.1:8765` is not already up.
 
 ## Connecting Agent Hooks
 
-Attach the bundled fail-open relay script `hooks/report_event.py` to your agent hook configuration. If the local daemon is offline, the hook exits cleanly without ever blocking your workflow:
+Attach `hooks/report_event.py` to your agent hook configuration. The script is fail-open: if the local daemon is offline, the hook exits 0 and does not block the agent.
+
+The block below is one enabled agent and the two events that mark a run as started and finished. The full Antigravity example, Codex and Cursor `--agent` values, and the event table live in [docs/agent-hooks.md](./docs/agent-hooks.md).
 
 ```json
 {
@@ -92,30 +142,6 @@ Attach the bundled fail-open relay script `hooks/report_event.py` to your agent 
         "type": "command",
         "command": "python /path/to/esp32-workbench/hooks/report_event.py --agent antigravity --event PreInvocation",
         "timeout": 5
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "ask_question",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python /path/to/esp32-workbench/hooks/report_event.py --agent antigravity --event PreToolUse --allow-decision",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python /path/to/esp32-workbench/hooks/report_event.py --agent antigravity --event PostToolUse",
-            "timeout": 5
-          }
-        ]
       }
     ],
     "Stop": [
@@ -129,7 +155,7 @@ Attach the bundled fail-open relay script `hooks/report_event.py` to your agent 
 }
 ```
 
-> Configure Codex (`--agent codex`) and Cursor (`--agent cursor`) the same way. On Windows, the daemon also reads system notification records in read-only mode as a fallback when a tool does not emit a hook.
+Configure Codex (`--agent codex`) and Cursor (`--agent cursor`) the same way. On Windows, the daemon also reads system notification records in read-only mode as a fallback when a tool does not emit a hook.
 
 ## Hardware Workbench
 
@@ -139,6 +165,23 @@ Beyond the status ring, the local web console doubles as a zero-install ESP32 di
 - **Interactive Pinout & I2C Scanner**: Read/write safe GPIOs (digital, ADC voltage, capacitive touch), scan `I2C (SCL=22, SDA=21)` with automatic address identification, and save local pin wiring notes.
 - **2.4 GHz Wi-Fi & BLE Controls**: Scan nearby networks, save credentials to Flash for auto-reconnect, toggle SoftAP, and control/scan BLE radio.
 - **Dual-Stack Serial Console**: Automatically separates `@WB:` protocol frames from normal firmware logs, with automatic fallback to native MicroPython REPL or raw serial terminal.
+
+## FAQ
+
+**The flasher cannot open the COM port.**  
+The daemon retries USB every 2.5 seconds. Click **释放串口** (Release Port) in the top bar. That disconnects and pauses auto-reconnect so `esptool` or `mpremote` can use the port. After flashing, click **恢复自动回连** (Resume auto-connect).
+
+**The ring stays on the idle breath.**  
+Idle takes over when the board has had no `ai.sync` heartbeat for 12 seconds (`heartbeat_timeout_ms`, default `12000`), including after a USB unplug or host shutdown. Check that the daemon is running, the serial port is connected, and a hook is firing. The web console can preview all 5 states without a live agent.
+
+**Focusing the editor did not clear the light.**  
+Window focus clears `completed` only. `needs_action` and `error` stay until you respond, start a new run, or clear them in the web UI. An orphaned `running` state returns to idle after `running_stale_sec` (default `1200` seconds). That timeout does not clear `needs_action`, `error`, or `completed`.
+
+**Where is the download?**  
+Firmware is the source tree: `firmware/micropython/main.py` or `firmware/cpp-arduino/`. This repository has no GitHub Release and no downloadable `.bin`. The version in `pyproject.toml` is `0.1.0` for the Python package.
+
+**The page is not on port 8765.**  
+`host/server.py` listens on `ESP32_WB_HOST` (default `127.0.0.1`) and `ESP32_WB_PORT` (default `8765`).
 
 ## License
 
