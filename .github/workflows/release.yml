@@ -1,0 +1,114 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  package-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Resolve release tag
+        id: meta
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify Python syntax
+        run: |
+          python -m py_compile host/__init__.py host/agent_monitor.py host/serial_bridge.py host/server.py hooks/report_event.py
+
+      - name: Build clean release archives
+        shell: bash
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          STAGE="${RUNNER_TEMP}/stage"
+          OUT="${RUNNER_TEMP}/release"
+          mkdir -p "${STAGE}/micropython" "${STAGE}/portable/esp32-workbench" "${OUT}"
+
+          # 1. Standalone MicroPython firmware package
+          cp firmware/micropython/main.py protocol.md LICENSE "${STAGE}/micropython/"
+          (cd "${STAGE}/micropython" && zip -r "${OUT}/esp32-workbench-${TAG}-micropython.zip" .)
+
+          # 2. Clean portable bundle (source-only, no .venv, no __pycache__, no local runtime state, no precompiled C++ binaries)
+          cp -r data firmware hooks host web "${STAGE}/portable/esp32-workbench/"
+          cp LICENSE README.md README.zh-CN.md protocol.md pyproject.toml \
+             start-daemon.vbs start-workbench.bat install-autostart.ps1 uninstall-autostart.ps1 \
+             "${STAGE}/portable/esp32-workbench/"
+          rm -rf "${STAGE}/portable/esp32-workbench/data/workbench_config.json"
+          find "${STAGE}/portable" -name '__pycache__' -type d -exec rm -rf {} +
+          find "${STAGE}/portable" -name '*.pyc' -delete
+          (cd "${STAGE}/portable" && zip -r "${OUT}/esp32-workbench-${TAG}-portable.zip" esp32-workbench)
+
+          (cd "${OUT}" && sha256sum *.zip > SHA256SUMS.txt)
+          cat "${OUT}/SHA256SUMS.txt"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          OUT="${RUNNER_TEMP}/release"
+
+          cat > "${RUNNER_TEMP}/notes.md" <<EOF
+          ## ESP32 Workbench ${TAG}
+
+          100% local physical AI agent status ring (WS2812B 16-LED on \`IO14\`) and dual-firmware (MicroPython & C++) browser hardware workbench.
+
+          ### Highlights
+          - **5-Tier Priority LED Light Grammar**: \`error\` > \`needs_action\` > \`completed\` (auto-clears on window focus) > \`running\` > \`idle\` (12s heartbeat fallback).
+          - **Zero-Cloud Local Pipeline**: Fail-open agent hook relay (\`hooks/report_event.py\`) + Windows Toast fallback + local Python daemon (\`127.0.0.1:8765\`) + \`ESPWB/1\` JSON-over-serial protocol.
+          - **Hardware Workbench**: Live board info & RTC sync, interactive GPIO & I2C scanner, 2.4 GHz Wi-Fi / BLE controls, and dual-stack serial terminal.
+
+          ### Assets
+          - \`esp32-workbench-${TAG}-portable.zip\` — Clean source & Windows launcher bundle (MicroPython + C++ source, MIT licensed)
+          - \`esp32-workbench-${TAG}-micropython.zip\` — Standalone MicroPython \`main.py\` + \`protocol.md\` ready to flash
+          - \`SHA256SUMS.txt\`
+
+          ---
+
+          ### 中文说明
+          纯本地零云端 **AI Agent 桌面呼吸指示灯 + ESP32 双固件硬件工作台** 首个纯净发行版。包含开箱即刷的 MicroPython 固件包与完整便携源码包（不含 \`.venv\`、本机串口配置或预编译二进制）。
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              "${OUT}/esp32-workbench-${TAG}-portable.zip" \
+              "${OUT}/esp32-workbench-${TAG}-micropython.zip" \
+              "${OUT}/SHA256SUMS.txt" \
+              --clobber
+            gh release edit "$TAG" --title "ESP32 Workbench ${TAG}" --notes-file "${RUNNER_TEMP}/notes.md"
+          else
+            gh release create "$TAG" \
+              "${OUT}/esp32-workbench-${TAG}-portable.zip" \
+              "${OUT}/esp32-workbench-${TAG}-micropython.zip" \
+              "${OUT}/SHA256SUMS.txt" \
+              --title "ESP32 Workbench ${TAG}" \
+              --notes-file "${RUNNER_TEMP}/notes.md"
+          fi
